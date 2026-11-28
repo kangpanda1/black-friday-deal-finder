@@ -59,7 +59,7 @@ function reasonList(deal, deals, medians) {
         : `The listing marked it available (${esc(deal.stock.toLowerCase())}), which is the listing's word rather than the store's.`
     );
   } else {
-    reasons.push(`Availability was not read: the product page did not load, so stock is unknown.`);
+    reasons.push(`Availability was not read: this machine could not open the store's page, so stock is unknown.`);
   }
 
   return `<ul class="reasons">${reasons.map((reason) => `<li>${reason}</li>`).join('')}</ul>`;
@@ -150,6 +150,7 @@ export function detailPage(deal, deals) {
           <p class="card-verdict">${tierChip(deal)}<span>${esc(tier.blurb)}</span></p>
           <div class="scorebar"><i style="width:${score}%"></i></div>
           <p class="scoreline"><span>Deal score ${score} / 100</span><span>${deal.verified ? 'price read on the product page' : 'price from a deals listing'}</span></p>
+          <p class="tiny"><a href="#/method">How the score is built</a></p>
         </div>
 
         <section class="panel">

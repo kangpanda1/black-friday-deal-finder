@@ -11,7 +11,7 @@ function introBlock(deals, catalogue) {
         <h1>Black Friday prices, read at the store.</h1>
         <p class="lede">
           ${countDeals(facts.total)} from ${facts.stores} stores, each one opened and read on ${dayLabel(catalogue.checkedOn)} between
-          ${esc(catalogue.window)}: the sale price on the page, the list price beside it, and the cut between them. Nothing
+          ${esc(catalogue.window.replace('-', ' and '))}: the sale price on the page, the list price beside it, and the cut between them. Nothing
           here comes from a price feed, and every card links to the store it was read at.
         </p>
       </div>

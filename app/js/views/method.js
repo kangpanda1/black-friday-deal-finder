@@ -16,7 +16,7 @@ export function methodPage(deals, catalogue) {
       <h1>How these prices were checked.</h1>
       <p class="lede">
         This sheet is a record, not a feed. On ${dayLabel(catalogue.checkedOn)} a browser opened ${countDeals(facts.total)} product
-        pages and deals listings between ${esc(catalogue.window)}, read the sale price and the usual price off each one, and
+        pages and deals listings between ${esc(catalogue.window.replace('-', ' and '))}, read the sale price and the usual price off each one, and
         wrote down the time. What follows is exactly what that reading could and could not establish.
       </p>
 

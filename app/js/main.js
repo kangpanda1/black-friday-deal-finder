@@ -21,7 +21,7 @@ const SORT_LABEL = { score: 'deal score', cut: 'biggest cut', price: 'lowest pri
 /** "66 deals · Amazon, Walmart, Woot!, Adorama · prices read 28 Nov 2026, 15:04-15:20 UTC" */
 function writeDateline() {
   const stores = [...new Set(deals.map((deal) => deal.store))].sort((a, b) => a.localeCompare(b));
-  dateline.textContent = `${deals.length} deals · ${stores.join(', ')} · prices read ${dayLabel(catalogue.checkedOn)} ${catalogue.checkedOn.slice(0, 4)}, ${catalogue.window}`;
+  dateline.textContent = `${deals.length} deals · ${stores.join(', ')} · prices read ${dayLabel(catalogue.checkedOn)} ${catalogue.checkedOn.slice(0, 4)}, ${catalogue.window.replace('-', ' to ')}`;
 }
 
 function markNav(view) {
