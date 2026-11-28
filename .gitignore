@@ -15,3 +15,6 @@ research/shortlist.json
 research/verified.jsonl
 research/redo.jsonl
 research/deals-final.json
+
+# the transcript bundle handed to make.fun
+transcript.tar.gz
