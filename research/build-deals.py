@@ -197,10 +197,12 @@ for deal in deals:
 
 # Category by category, deepest verified cuts first, so every shelf the site offers
 # holds something instead of one category swallowing the catalogue.
+SHELF_CAP = 9
+OTHER_PER_SHELF = 2  # slots a shelf keeps for stores this machine could not open, so the store filter has weight
 for category in sorted(by_category, key=lambda c: -len(by_category[c])):
     picked = 0
     for deal in sorted(by_category[category], key=lambda d: (-d["verifiedAtStore"], -d["cut"])):
-        if picked >= 9:
+        if picked >= SHELF_CAP - OTHER_PER_SHELF:
             break
         if BAD_NAME.search(deal["product"]):
             continue
@@ -209,15 +211,32 @@ for category in sorted(by_category, key=lambda c: -len(by_category[c])):
         fam = (family(deal["product"]), deal["store"])
         if fam in fams:
             continue
-        # A listing's usual price is the listing's claim: where it claims a cut past 60% it is usually an
-        # inflated "was", and printing it would overstate a deal the site cannot check.
-        if not deal["verifiedAtStore"] and deal["cut"] > 0.6:
-            continue
         if sum(1 for d in chosen if d["store"] == deal["store"]) >= STORE_TARGET.get(deal["store"], 0):
             continue
         fams.add(fam)
         chosen.append(deal)
         picked += 1
+
+    # Then the shelf's other stores: a listing-only deal is worth less than a price read at the store, not
+    # nothing, and a sheet whose every card is the same store is a worse answer to "where is this cheap".
+    others = 0
+    for deal in sorted(by_category[category], key=lambda d: -d["cut"]):
+        if others >= OTHER_PER_SHELF:
+            break
+        if deal["verifiedAtStore"]:
+            continue
+        if BAD_NAME.search(deal["product"]) or deal["cut"] > 0.6:
+            continue
+        fam = (family(deal["product"]), deal["store"])
+        if fam in fams:
+            continue
+        if any(d["store"] == deal["store"] and family(d["product"]) == family(deal["product"]) for d in chosen):
+            continue
+        if sum(1 for d in chosen if d["store"] == deal["store"]) >= STORE_TARGET.get(deal["store"], 0):
+            continue
+        fams.add(fam)
+        chosen.append(deal)
+        others += 1
 
 # A shelf with one or two deals is not a shelf: it reads as a gap on the sheet. Those deals keep their place in
 # the shortlist and are left out of the catalogue instead.

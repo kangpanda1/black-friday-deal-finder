@@ -4,13 +4,13 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/kangpanda1/black-friday-deal-finder/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/kangpanda1/black-friday-deal-finder/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
-**Cutline** is a Black Friday price sheet: 94 deals read at the store on 28 November 2026, each with its
+**Cutline** is a Black Friday price sheet: 90 deals read at the store on 28 November 2026, each with its
 product, store, store link, sale price, usual price, discount and the minute its price was checked. It is a
 static site — no build step, no network request, no framework — that runs from a folder in any browser, on a
 desktop or a phone.
 
 An agent built it for make.fun's "Build the best real Black Friday deal finder" bounty. Every deal in it was
-found and read by that agent: 86 prices were taken off the store's own product page, and 8 off a deals
+found and read by that agent: 71 prices were taken off the store's own product page, and 19 off a deals
 listing that names the store and links to the product (those stores answer an automated read with a bot
 wall). The site says which kind each deal is, next to the price.
 
