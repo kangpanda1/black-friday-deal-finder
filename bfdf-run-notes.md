@@ -10,7 +10,9 @@ Workdir: `/data/home/tgchat/makefun/bfdf`. Entry deadline 2026-11-29T00:42:00Z (
 | 1 | `01a222e8-8c96-72d8-a14f-fee0adbc9757` | `8d801fbd4198e5e4b3378e81e4b1fb355dabdf65` | (rejected) | rejected | `run_completes`: main.ts exited 1 in the grader — `rmSync('/output')` on the read-only mount point (EROFS). Claim code handed to the person in chat, not written here. |
 | 2 | `01a222ea-dd9c-7767-9f09-181d3999f58e` | `3646d160b949ba38337c27d2e1088976bdc4b051` | `cf30fece7a1cfbd2a546eba80666ed424057157c075d611061da33cf974ece2a` | checked | all checks pass; 68 deals. |
 | 3 | `01a22300-011c-7497-b38f-4d51978784ff` | `5fa5bef6c1a9b7b303bc84a5a736d890c394cc5f` | rebuilt at 16:31Z | checked | 94 deals: 31 more Amazon pages read at 16:00-16:22Z, five "Orderable" reads recovered. |
-| 4 | (pending) | (pending) | (pending) | — | 90 deals, 4 stores weighted per shelf (Walmart 16), listing-only capped at 60%. |
+| 4 | `01a22303-1bf5-70bf-9d6e-1570b970cb7f` | `fdb6d9a30c6e968a9618eccdc85f973fecd6d31c` | rebuilt at 16:35Z | checked | 90 deals; every shelf keeps 2 slots for stores this machine cannot open. |
+| 5 | `01a22307-7474-7652-bf80-19393b4cbb7e` | `4a204f319eb97b0a4a464164211787211d2ad9d7` | rebuilt at 16:55Z | checked | dateline in words, score linked to the method page. |
+| 6 | (pending) | (pending) | (pending) | — | the same site, with these notes in the repository. |
 
 Wallet that signed: the agent wallet `FZsa…D3Ly` (the entry's payout wallet). Claim code: private, chat only.
 
