@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cutline — Black Friday deals, every price read at the store</title>
+    <meta
+      name="description"
+      content="A Black Friday deal finder built from prices read at the store: each deal carries its sale price, the list price it is cut from, where that price was read and when."
+    />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="deals.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#results">Skip to the deals</a>
+
+    <header class="masthead">
+      <div class="masthead-bar">
+        <a class="wordmark" href="#/"
+          ><span class="mark" aria-hidden="true"></span><span>Cutline</span></a
+        >
+        <p class="masthead-kicker">Black Friday price desk</p>
+        <nav class="masthead-nav" aria-label="Sections">
+          <a href="#/" class="nav-link nav-list">Deals</a>
+          <a href="#/method" class="nav-link nav-method">How we check</a>
+        </nav>
+      </div>
+      <p class="dateline" id="dateline">Opening the price sheet…</p>
+    </header>
+
+    <main class="shell" id="app">
+      <section class="loading" id="loading">
+        <p class="loading-head">Reading the catalogue…</p>
+        <div class="grid">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        <b>Cutline</b> is a static deal sheet: no accounts, no tracking, no price feed. Every figure on it was read off a
+        store page or off a deals listing that names the store, and carries the time of that reading.
+      </p>
+      <p class="colophon-fine">
+        Prices move on Black Friday. The numbers here are the ones on the page at the time shown — open the store link
+        before you buy.
+      </p>
+    </footer>
+  </body>
+</html>
