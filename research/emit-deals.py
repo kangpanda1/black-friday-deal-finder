@@ -22,6 +22,7 @@ def stock_label(note):
         return f"Only {left.group(1)} left"
     if re.search(r"in stock", note, re.I):
         return "In stock"
+    note = re.sub(r"\s+-\s+", " – ", note.replace("FREE delivery", "delivery"))
     return note[:44]
 
 HERE = os.path.dirname(os.path.abspath(__file__))

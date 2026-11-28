@@ -21,8 +21,8 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-CATEGORY_CAP = {"Amazon": 12, "Walmart": 2, "Woot!": 2, "Best Buy": 1, "Adorama": 1}
-STORE_TARGET = {"Amazon": 60, "Walmart": 12, "Woot!": 2, "Best Buy": 1, "Adorama": 1}
+CATEGORY_CAP = {"Amazon": 12, "Walmart": 3, "Woot!": 2, "Best Buy": 1, "Adorama": 1}
+STORE_TARGET = {"Amazon": 110, "Walmart": 16, "Woot!": 3, "Best Buy": 1, "Adorama": 1}
 
 
 def num(text):
@@ -45,12 +45,17 @@ def family(name):
 
 
 BRAND_STOP = {"the", "new", "amazon", "apple", "samsung"}
+# Amazon's own lines are titled by product name, not maker; the maker is still Amazon.
+BRAND_FIX = {"echo": "Amazon", "kindle": "Amazon", "fire": "Amazon"}
 
 
 def brand(name):
     """The maker, as the first word the title leads with (kept as written, for display)."""
     words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'&.\-]*", name)
-    return words[0].rstrip(".,") if words else name[:12]
+    first = words[0].rstrip(".,") if words else name[:12]
+    if first.lower() in BRAND_FIX:
+        return BRAND_FIX[first.lower()]
+    return first
 
 
 ENDS = re.compile(r"ends?\s+(soon|\d{1,2}/\d{1,2})", re.I)
@@ -92,7 +97,12 @@ deals = []
 for row in (json.loads(line) for line in open(os.path.join(HERE, "verified.jsonl"))):
     card = by_asin.get(row.get("asin"))
     price, listed = num(row.get("price")), num(row.get("list"))
-    if not card or not price or not (row.get("avail") or "").strip():
+    avail = (row.get("avail") or "").strip()
+    if not card or not price or not avail:
+        continue
+    # A page that shows no availability line still shows whether you can order it: "Orderable — …" is what
+    # this pipeline records when the buy box offers Add to cart and a delivery date instead of a stock label.
+    if re.search(r"(out of stock|unavailable|do not know when)", avail, re.I):
         continue
     if listed and listed <= price:
         listed = None
@@ -124,7 +134,7 @@ for row in (json.loads(line) for line in open(os.path.join(HERE, "verified.jsonl
             "brand": brand(tidy(card["name"])),
             "condition": conditions(card.get("description")),
             "inStock": True,
-            "stockNote": (row.get("avail") or "").strip(),
+            "stockNote": avail,
             "checks": checks,
             "verifiedAtStore": True,
             "sourcePage": card["sourcePage"],
@@ -173,6 +183,8 @@ BAD_NAME = re.compile(r"(series x$|^xbox series x$|\b(?:pack|set)\b$)", re.I)
 for deal in sorted(deals, key=lambda d: -d["cut"]):
     if deal["store"] in ("Amazon", "Walmart") or BAD_NAME.search(deal["product"]):
         continue
+    if not deal["verifiedAtStore"] and deal["cut"] > 0.6:
+        continue
     fam = (family(deal["product"]), deal["store"])
     if fam in fams:
         continue
@@ -188,7 +200,7 @@ for deal in deals:
 for category in sorted(by_category, key=lambda c: -len(by_category[c])):
     picked = 0
     for deal in sorted(by_category[category], key=lambda d: (-d["verifiedAtStore"], -d["cut"])):
-        if picked >= 7:
+        if picked >= 9:
             break
         if BAD_NAME.search(deal["product"]):
             continue
@@ -197,11 +209,20 @@ for category in sorted(by_category, key=lambda c: -len(by_category[c])):
         fam = (family(deal["product"]), deal["store"])
         if fam in fams:
             continue
+        # A listing's usual price is the listing's claim: where it claims a cut past 60% it is usually an
+        # inflated "was", and printing it would overstate a deal the site cannot check.
+        if not deal["verifiedAtStore"] and deal["cut"] > 0.6:
+            continue
         if sum(1 for d in chosen if d["store"] == deal["store"]) >= STORE_TARGET.get(deal["store"], 0):
             continue
         fams.add(fam)
         chosen.append(deal)
         picked += 1
+
+# A shelf with one or two deals is not a shelf: it reads as a gap on the sheet. Those deals keep their place in
+# the shortlist and are left out of the catalogue instead.
+counts = Counter(d["category"] for d in chosen)
+chosen = [d for d in chosen if counts[d["category"]] >= 3]
 
 chosen.sort(key=lambda d: -d["cut"])
 ids = Counter(d["id"] for d in chosen)

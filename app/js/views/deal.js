@@ -183,8 +183,7 @@ export function detailPage(deal, deals) {
           <dt>Checked</dt><dd>${stamp(readAt)}</dd>
           <dt>Read where</dt><dd>${deal.verified ? 'product page' : 'deals listing'}</dd>
           <dt>Readings</dt><dd>${deal.checks.length}</dd>
-          ${deal.condition ? `<dt>Condition</dt><dd>${esc(deal.condition)}</dd>` : ''}
-          <dt>Catalogue id</dt><dd class="mono">${esc(deal.id)}</dd>
+          ${deal.condition ? `<dt>The listing adds</dt><dd>${esc(deal.condition)}</dd>` : ''}
         </dl>
         <p class="tiny">
           Figures are what the store (or the listing) showed at the time above. Prices move; open the store before you buy.

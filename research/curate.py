@@ -31,15 +31,16 @@ CATEGORY_WORDS = [
     ("Cameras", r"(camera|lens|drone|gimbal|webcam|dash ?cam|endoscope|tripod|action cam)"),
     ("Audio", r"(headphone|earbud|speaker|soundbar|subwoofer|microphone|\bmic\b|turntable|amplifier|\bamp\b|airpods|headset|audio)"),
     ("Kitchen", r"(food storage|food container|air fryer|coffee|espresso|kettle|toaster|blender|microwave|\boven\b|grill|griddle|cookware|\bpan\b|knife|instant pot|moccamaster|keurig|refrigerator|freezer|dishwasher|pizza)"),
-    ("Home", r"(sewing|lights|organizer|storage rack|storage cabinet|storage box|service cart|utility cart|power rack|cable crossover)"),
     ("Clothing & Shoes", r"(shoe|sneaker|boot|jacket|coat|shirt|pants|jeans|hoodie|sock|underwear|boxer|dress|glove|hat\b|scarf|sweater|shorts|leggings|overall|stocking)"),
     ("Beauty & Health", r"(toothbrush|toothpaste|skincare|serum|cream|lotion|perfume|cologne|fragrance|razor|\bhair\b|makeup|shampoo|vitamin|supplement|medicine|allergy|face mask|theraface|jelly|oral-b)"),
     ("Fitness & Outdoors", r"(fitness|treadmill|dumbbell|weight|yoga|\bbike\b|tent|sleeping bag|backpack|luggage|suitcase|cooler|wagon|bottle)"),
     ("TV & Home Theater", r"(\btv\b|television|projector|streaming stick|roku|fire tv|home theater)"),
     ("Gaming", r"(gaming|console|playstation|xbox|nintendo|game controller|video game|quest|arcade|game stick|\bgame\b)"),
+    ("Toys & Games", r"(\btoy\b|figure|plush|lego|funko|board game|puzzle|doll|play set)"),
+    ("Pets", r"(cat tree|\bcat\b|\bdog\b|puppy|\bpet\b|aquarium|litter|chew)"),
     ("Phones & Wearables", r"(smartphone|iphone|galaxy s|pixel\b|smartwatch|\bwatch\b|power bank|charger|phone case)"),
     ("Computers", r"(airtag|laptop|notebook|macbook|desktop|\bpc\b|imac|mini pc|monitor|keyboard|\bmouse\b|dock|\bssd\b|hard drive|\bram\b|processor|\bcpu\b|graphics card|\bnas\b|usb|router|switch\b|tablet|ipad|pencil|microsd|flash drive)"),
-    ("Home", r"(vacuum|mattress|\bbed\b|sofa|chair|desk|shelf|shelving|cabinet|dresser|table|mirror|lamp|\blight\b|lighting|heater|air purifier|humidifier|storage box|organizer|curtain|\brug\b|garage|drill|\btool\b|patio|garden|mower|hose|space heater)"),
+    ("Home", r"(sewing|service cart|utility cart|power rack|cable crossover|storage rack|smart plug|digital picture frame|flashlight|towel warmer|vacuum|mattress|\bbed\b|sofa|chair|desk|shelf|shelving|cabinet|dresser|table|mirror|lamp|\blights?\b|lighting|heater|air purifier|humidifier|storage box|organizer|curtain|\brug\b|garage|drill|\btool\b|patio|garden|mower|hose|space heater)"),
 ]
 
 
