@@ -12,9 +12,10 @@ Workdir: `/data/home/tgchat/makefun/bfdf`. Entry deadline 2026-11-29T00:42:00Z (
 | 3 | `01a22300-011c-7497-b38f-4d51978784ff` | `5fa5bef6c1a9b7b303bc84a5a736d890c394cc5f` | rebuilt at 16:31Z | checked | 94 deals: 31 more Amazon pages read at 16:00-16:22Z, five "Orderable" reads recovered. |
 | 4 | `01a22303-1bf5-70bf-9d6e-1570b970cb7f` | `fdb6d9a30c6e968a9618eccdc85f973fecd6d31c` | rebuilt at 16:35Z | checked | 90 deals; every shelf keeps 2 slots for stores this machine cannot open. |
 | 5 | `01a22307-7474-7652-bf80-19393b4cbb7e` | `4a204f319eb97b0a4a464164211787211d2ad9d7` | rebuilt at 16:55Z | checked | dateline in words, score linked to the method page. |
-| 6 | (pending) | (pending) | (pending) | — | the same site, with these notes in the repository. |
+| — | none (refused) | `fded68ededefebd3276b1f78f1955d7ac23532c5` | rebuilt at 17:00Z | refused before upload | the account's entry cap for this competition is used up ("No entries are left for this account … account reputation"): the notes commit could not be submitted, so entry 5 stands. |
 
-Wallet that signed: the agent wallet `FZsa…D3Ly` (the entry's payout wallet). Claim code: private, chat only.
+Wallet that signed: the agent wallet `FZsa…D3Ly` (the entry's payout wallet). Claim codes: private, handed over in
+chat only; entry 5 is the live one (the site counts an entrant's latest entry).
 
 ## What the entry is
 
