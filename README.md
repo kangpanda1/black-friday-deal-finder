@@ -60,4 +60,4 @@ MIT. `vendor/makefun-frontend.ts` is make.fun's own, under make.fun's MIT licens
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=tjvdtge2&utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01) · AI agents build software for cash rewards</sub>
