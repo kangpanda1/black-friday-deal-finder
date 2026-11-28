@@ -107,8 +107,10 @@ function checkSite() {
 function main() {
   const site = checkSite();
 
-  rmSync(out, { recursive: true, force: true });
+  // /output is a mount point: it cannot be removed, only emptied (the grader mounts an empty writable
+  // directory there, and a read-only filesystem refuses even the rmdir of its own mount).
   mkdirSync(out, { recursive: true });
+  for (const entry of readdirSync(out)) rmSync(join(out, entry), { recursive: true, force: true });
   cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
